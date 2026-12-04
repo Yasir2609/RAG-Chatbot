@@ -15,7 +15,11 @@ __pycache__/
 *$py.class
 
 # Generated data and uploaded documents
-data/
+data/*
+!data/evaluations/
+data/evaluations/*
+!data/evaluations/qa_dataset.json
+!data/evaluations/README.md
 uploads/
 
 # Vector database and generated indexes
@@ -43,3 +47,7 @@ desktop.ini
 *.tmp
 *.bak
 temp/
+
+FLOW_BASED_INTERVIEW_QUESTIONS.md
+INTERVIEW_QUESTIONS_AND_ANSWERS.md
+PROJECT_FLOW.md

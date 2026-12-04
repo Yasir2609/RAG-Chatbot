@@ -1,0 +1,74 @@
+[
+  {
+    "id": "leave_allowance",
+    "question": "How much paid annual leave does a full-time employee get, and how many days can be carried over?",
+    "expected_answer": "Full-time employees receive 24 paid annual leave days per calendar year. Up to five unused days may be carried over and must be used before 31 March.",
+    "expected_sources": ["technova_employee_handbook.pdf"]
+  },
+  {
+    "id": "remote_work_abroad",
+    "question": "What should an employee do before working remotely from another country for more than 30 days?",
+    "expected_answer": "They must notify the People team first because the arrangement can create tax obligations for the employee and TechNova.",
+    "expected_sources": ["technova_employee_handbook.pdf"]
+  },
+  {
+    "id": "parental_leave",
+    "question": "How much fully paid parental leave is available to primary and secondary caregivers?",
+    "expected_answer": "The primary caregiver receives 16 weeks and the secondary caregiver receives 6 weeks of fully paid parental leave.",
+    "expected_sources": ["technova_employee_handbook.pdf"]
+  },
+  {
+    "id": "python_transform_limits",
+    "question": "What are the execution time and memory limits for Python transforms in NovaCloud?",
+    "expected_answer": "Python transforms run in an isolated sandbox, with a 10-minute execution limit and 4 GB of memory.",
+    "expected_sources": ["technova_product_guide.pdf"]
+  },
+  {
+    "id": "pipeline_retries",
+    "question": "How does NovaCloud handle a pipeline run that fails?",
+    "expected_answer": "It retries the run three times with exponential backoff. After the third failure, the pipeline is marked failed and an alert is sent to the configured notification channel.",
+    "expected_sources": ["technova_product_guide.pdf"]
+  },
+  {
+    "id": "growth_plan",
+    "question": "What does the Growth subscription cost and include?",
+    "expected_answer": "Growth costs 499 USD per month and includes 25 pipelines, 3 workspaces, and 250 GB of monthly data transfer.",
+    "expected_sources": ["technova_product_guide.pdf"]
+  },
+  {
+    "id": "password_requirements",
+    "question": "What does the security policy require for employee passwords?",
+    "expected_answer": "Passwords must be at least 14 characters, must not be reused, and must be stored in the company password manager. They are changed when there is evidence of compromise, rather than on a fixed schedule.",
+    "expected_sources": ["technova_security_policy.docx"]
+  },
+  {
+    "id": "mfa_methods",
+    "question": "Which second-factor methods are allowed, and are SMS codes accepted?",
+    "expected_answer": "Hardware security keys or an authenticator app must be used. SMS codes are not accepted.",
+    "expected_sources": ["technova_security_policy.docx"]
+  },
+  {
+    "id": "security_incident_reporting",
+    "question": "How quickly must a suspected security incident be reported?",
+    "expected_answer": "Anyone who suspects a security incident must report it within one hour.",
+    "expected_sources": ["technova_security_policy.docx"]
+  },
+  {
+    "id": "monthly_refund",
+    "question": "Can a monthly self-service customer get a refund, and how long might it take to appear?",
+    "expected_answer": "They may request a full refund within 30 days of the original purchase. It is returned to the original payment method and normally appears within 10 business days.",
+    "expected_sources": ["technova_support_policy.txt"]
+  },
+  {
+    "id": "enterprise_refund",
+    "question": "Does the standard 30-day refund window apply to Enterprise contracts?",
+    "expected_answer": "No. Enterprise refunds follow the termination clause in the signed Master Service Agreement; the policy says this normally allows termination for convenience with 60 days' written notice and a pro-rata credit for prepaid unused service.",
+    "expected_sources": ["technova_support_policy.txt"]
+  },
+  {
+    "id": "unanswerable_gym",
+    "question": "Does TechNova reimburse employees for gym memberships?",
+    "expected_answer": "The provided documents do not state whether gym memberships are reimbursed.",
+    "expected_sources": []
+  }
+]

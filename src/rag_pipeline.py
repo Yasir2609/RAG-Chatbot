@@ -79,6 +79,7 @@ def answer_question(
     question: str,
     pipeline: Dict[str, object],
     memory: InMemoryChatMessageHistory,
+    include_context: bool = False,
 ) -> Dict[str, object]:
     """
     Run one question through the complete Advanced RAG pipeline.
@@ -97,6 +98,7 @@ def answer_question(
             "answer"  - the generated answer text.
             "sources" - a list of citation strings for display.
             "debug"   - what happened at each step, for Retrieval Debug Mode.
+            "context" - included only when `include_context=True`, for evaluation.
 
     Raises:
         ValueError: If the question is empty.
@@ -118,7 +120,7 @@ def answer_question(
     )
 
     if not candidate_children:
-        return {
+        result = {
             "answer": "I could not find anything related to that in the indexed documents.",
             "sources": [],
             "debug": {
@@ -129,6 +131,9 @@ def answer_question(
                 "final_context": [],
             },
         }
+        if include_context:
+            result["context"] = ""
+        return result
 
     # Step 3: swap each small child for its larger parent, so the LLM reads
     # complete paragraphs instead of 400-character fragments.
@@ -146,7 +151,7 @@ def answer_question(
 
     sources = [describe_source(document) for document in selected]
 
-    return {
+    result = {
         "answer": answer,
         "sources": sources,
         "debug": {
@@ -157,6 +162,13 @@ def answer_question(
             "final_context": summarise_documents(selected),
         },
     }
+
+    # The evaluator needs the complete evidence to judge faithfulness. Keep it
+    # out of the normal UI response, where it is neither rendered nor needed.
+    if include_context:
+        result["context"] = context_text
+
+    return result
 
 
 def generate_answer(
